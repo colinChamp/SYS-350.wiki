@@ -59,3 +59,21 @@ static {
 ```
  host-name fw01-colin
 ```
+# DHCP
+```
+global-parameters "local-address 10.0.17.2"
+ shared-network-name DHCPPOOL {
+     authoritative
+     subnet 10.0.17.0/24 {
+         default-router 10.0.17.2
+         dns-server 10.0.17.2
+         domain-name cyber.local
+         lease 86400
+         range POOL1 {
+             start 10.0.17.50
+             stop 10.0.17.200
+         }
+     }
+ }
+
+```
