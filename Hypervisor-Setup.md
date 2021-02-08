@@ -77,3 +77,8 @@ global-parameters "local-address 10.0.17.2"
  }
 
 ```
+# Journal
+## 02/07
+Today I managed to setup ESXI on the super micro, fw01 and its configs, mgmt01, and ad01 with little struggle. Just going through the install processes and assigning IPs as normal.
+## 02/08
+Attempting to install nested ESXI is not going well as my firewalls dhcp server is not leasing address and I do not know the password to the nested ESXI ovas.
