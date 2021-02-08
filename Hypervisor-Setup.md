@@ -10,3 +10,53 @@ dc01 | eth0 | 10.0.17.4/24
 esxi01 | eth0 | 10.0.17.20/24
 esxi02 | eth0 | 10.0.17.21/24
 esxi03 | eth0 | 10.0.17.22/24
+# VYOS Configs
+## Interfaces
+```
+ethernet eth0 {
+     address 192.168.3.54/24
+     hw-id 00:0c:29:4a:a7:f9
+ }
+ ethernet eth1 {
+     address 10.0.17.2/24
+     hw-id 00:0c:29:4a:a7:03
+ }
+ loopback lo {
+ }
+```
+## NAT Source
+```
+source {
+     rule 10 {
+         description "NAT to cyber.local"
+         outbound-interface eth0
+         source {
+             address 10.0.17.0/24
+         }
+         translation {
+             address masquerade
+         }
+     }
+ }
+```
+## DNS Forwarding
+```
+ forwarding {
+     allow-from 10.0.17.0/24
+     listen-address 10.0.17.2
+     system
+ }
+```
+## Routing
+```
+static {
+     route 0.0.0.0/0 {
+         next-hop 192.168.3.250 {
+         }
+     }
+ }
+```
+# Hostname
+```
+ host-name fw01-colin
+```
