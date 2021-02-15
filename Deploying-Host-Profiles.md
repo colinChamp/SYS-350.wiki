@@ -5,4 +5,4 @@
 * vSwitch MTU from 1500 to 1900
 * Disabling the dhcp firewall rule
 * Set the Power System CPU Profile from Balanced to High Performance
-* Configuring NFS username and password
+* Changing the Coredump to default value for datastore and size
