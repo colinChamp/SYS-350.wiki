@@ -21,6 +21,18 @@ vsca01 | eth0 | 10.0.17.3/24
 * Then create a reverse lookup zone for 10.0.17.0/24
 * The in the forward lookup zone add each host
 
+# vCenter
+## Installation
+* Obtain the VCSA.iso on a machine with access to the target ESXI server, In my case MGMT01
+* Run the UI installer for the respective OS, in this case the linux version
+* Go through the steps as defined, IP being 192.168.3.24 in this case, selecting the open datastore.
+* For the vcsa config we are using the IP 10.0.17.3, vcsa-colin.cyber.local for the domain, gateway 10.0.17.2, DNS 10.0.17.4
+* Let the installer run its thing until it brings to the configuration portion
+* In this set the administrator password, and enable SSH just in case
+* Upon completion of that just log in with the web UI
+* In the Administration MEnu we can add a user, colin, and add that user to the group Administrators.
+* Finally, in the main tab add a datacenter, then once that is done add the ESXI hosts.
+
 # Journal
 ## 02/15
 Procrastinating as usual I left this project to the last minute. Thnakfully it wasn't too hard. However I got tripped up during the instlal process because I misunderstood what esxi box it should be install on and first tried it by spinning up a new box on my main one. I learned after looking over the directions that this was not the intended move. But hey it's all up and running now so no complaints besides my inability to read. I also had an issue with the administrator password not being recognized after installation. Thankfully I enabled SSH so I could go in and reset it using `shell.set --enabled True` and `shell /usr/lib/vmware-vmdir/bin/vdcadmintool`. This then popped up a menu to reset the password and it randomly generated a new one.
