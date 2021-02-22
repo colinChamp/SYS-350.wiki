@@ -29,3 +29,11 @@ Expected change: The CPU performs faster at the cost of more electricity
 * Adding a second vSwitch as vSwitch1 with 1500 MTU
 
 Expected change: All hosts have a new vSwitch
+
+#Journal
+## 02/15
+Host profiles have been configured and deployed with only a few issues, mainly just me trying to deploy a new user but not fully understanding what that requires. I decided to opt for just creating a new vSwitch instead. For sure a nice little tool.
+## 02/22
+Today was just looking into esxtop and jotting down my documentation. esxtop is neat but I prefer top/htop myself. Easy lab so light documentation as well
+## Reflection
+Just some nice information to know if I ever work at a place that uses vmware for their infrastructure. Just want to make sure I don't automate myself out of a job.
